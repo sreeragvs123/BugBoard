@@ -26,6 +26,11 @@ export const addMember = asyncHandler(async (req, res) => {
   res.status(201).json({ success: true, data: { project } });
 });
 
+export const deleteProject = asyncHandler(async (req, res) => {
+  await projectService.deleteProject(req.project);
+  res.json({ success: true, message: 'Project deleted' });
+});
+
 export const removeMember = asyncHandler(async (req, res) => {
   const project = await projectService.removeMember(req.project, req.params.userId);
   res.json({ success: true, data: { project } });

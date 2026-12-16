@@ -1,6 +1,8 @@
 import mongoose from 'mongoose';
 import Project from '../models/Project.js';
 import User from '../models/User.js';
+import Issue from '../models/Issue.js';
+import Comment from '../models/Comment.js';
 import { ApiError } from '../utils/ApiError.js';
 
 const populateMembers = (query) => query.populate('members.user', 'name email');
@@ -35,6 +37,13 @@ export const addMember = async (project, email) => {
   project.members.push({ user: user._id, role: 'member' });
   await project.save();
   return getProjectDetails(project._id);
+};
+
+export const deleteProject = async (project) => {
+  const issues = await Issue.find({ project: project._id }).select('_id');
+  await Comment.deleteMany({ issue: { $in: issues.map((i) => i._id) } });
+  await Issue.deleteMany({ project: project._id });
+  await project.deleteOne();
 };
 
 export const removeMember = async (project, userId) => {

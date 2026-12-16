@@ -9,13 +9,13 @@ import {
   addMemberSchema,
 } from '../validators/project.validator.js';
 import issueRoutes from './issue.routes.js';
-import commentRoutes from './comment.routes.js';
+
 
 const router = Router();
 
 router.use(protect);
 router.use('/:projectId/issues', loadProject, issueRoutes);
-router.use('/:projectId/issues/:issueId/comments', loadProject, commentRoutes);
+
 
 router
   .route('/')
@@ -25,7 +25,8 @@ router
 router
   .route('/:projectId')
   .get(loadProject, ctrl.getProject)
-  .patch(loadProject, requireOwner, validate(updateProjectSchema), ctrl.updateProject);
+  .patch(loadProject, requireOwner, validate(updateProjectSchema), ctrl.updateProject)
+  .delete(loadProject, requireOwner, ctrl.deleteProject);
 
 router.post(
   '/:projectId/members',
