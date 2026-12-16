@@ -15,7 +15,7 @@ const assertAssigneeIsMember = (project, assigneeId) => {
 };
 
 // Always scoped to the project: an issue id from another project is a 404.
-const findIssueInProject = async (project, issueId) => {
+export const findIssueInProject = async (project, issueId) => {
   if (!mongoose.isValidObjectId(issueId)) throw new ApiError(400, 'Invalid issue id');
   const issue = await Issue.findOne({ _id: issueId, project: project._id });
   if (!issue) throw new ApiError(404, 'Issue not found');

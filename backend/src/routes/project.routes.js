@@ -9,11 +9,13 @@ import {
   addMemberSchema,
 } from '../validators/project.validator.js';
 import issueRoutes from './issue.routes.js';
+import commentRoutes from './comment.routes.js';
 
 const router = Router();
 
 router.use(protect);
 router.use('/:projectId/issues', loadProject, issueRoutes);
+router.use('/:projectId/issues/:issueId/comments', loadProject, commentRoutes);
 
 router
   .route('/')
