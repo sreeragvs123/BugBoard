@@ -1,7 +1,12 @@
 import { ApiError } from '../utils/ApiError.js';
 
 export const validate = (schema) => (req, res, next) => {
-  const result = schema.safeParse({ body: req.body });
+  const result = schema.safeParse({
+    body: req.body,
+    query: req.query,
+    params: req.params,
+  });
+
   if (!result.success) {
     const details = result.error.issues.map((i) => ({
       field: i.path.slice(1).join('.'),
@@ -9,6 +14,9 @@ export const validate = (schema) => (req, res, next) => {
     }));
     return next(new ApiError(400, 'Validation failed', details));
   }
-  req.body = result.data.body;
+
+  const { body, query } = result.data;
+  if (body) req.body = body;
+  if (query) req.validatedQuery = query; // see note below
   next();
 };
